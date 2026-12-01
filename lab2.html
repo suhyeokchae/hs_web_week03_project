@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3주차 실습 2 · 채수혁</title>
+</head>
+<body>
+  <!--
+  실습 2 · 심화
+  문제: 접근성이 나쁜 아래 코드를 고치세요. 문제는 4개입니다 — img에 alt가 없고, label이 연결되지 않았고, 누르는 것이 div이며, 제목 계층이 h1에서 h3으로 건너뜁니다.
+
+  고친 내용
+  1. 제목 계층: h1 다음 h3 → h2 로 바꿔 순서대로 내려가게 함
+  2. img에 alt 추가 → 화면낭독기가 그림 내용을 읽어 줌
+  3. <p>이메일</p> → <label for="mail"> 로 바꿔 입력칸(id="mail")과 연결
+     (글자를 눌러도 입력칸에 커서가 들어가고, 화면낭독기가 "이메일 입력란"으로 읽음)
+  4. div onclick → button 으로 바꿈 → Tab으로 이동되고 Enter/Space로 눌림
+  -->
+  <h1>문의하기</h1>
+  <h2>연락처를 남겨 주세요</h2>
+  <img src="https://picsum.photos/200/100" alt="문의하기 안내 이미지">
+  <label for="mail">이메일</label>
+  <input type="email" id="mail">
+  <button type="button" onclick="send()">보내기</button>
+
+  <script>
+    // 원래 코드에 없던 send() 함수를 추가해, 버튼을 누르면 실제로 동작하게 함
+    function send() {
+      const mail = document.getElementById("mail").value;
+      alert(mail ? mail + " 로 문의를 보냈습니다." : "이메일을 입력해 주세요.");
+    }
+  </script>
+</body>
+</html>
